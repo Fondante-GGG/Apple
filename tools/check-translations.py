@@ -14,7 +14,7 @@ for file in [*ROOT.glob('frontend/app/**/*.tsx'), *ROOT.glob('frontend/component
     for text in re.findall(r"'((?:[^'\\\n]|\\.)*)'", source) + re.findall(r'\b(?:title|text|placeholder)="([^"]+)"', source) + re.findall(r'const text = `(.*?)`;', source, re.S):
         if CYR.search(text):
             found.setdefault(text.replace("\\'", "'"), file.name)
-skip = {'Рус', 'Кыр', 'Вопрос с сайта'}
+skip = {'Рус', 'Кыр', 'Вопрос с сайта', ' из ', r' из\u00a0'}
 seed = json.loads((DATA / 'seed.json').read_text('utf-8'))
 for key, fields in {'categories': ['name', 'text'], 'decors': ['name'], 'products': ['name', 'text', 'unit'], 'services': ['name', 'text', 'body'],
                     'articles': ['title', 'excerpt', 'body'], 'faq': ['question', 'answer']}.items():
@@ -27,4 +27,7 @@ ky = json.loads((DATA / 'ky.json').read_text('utf-8'))
 missing = [(t, w) for t, w in found.items() if t not in ky and t not in skip and not t.startswith(('января', 'январь'))]
 for text, where in missing:
     print(f'[{where}] {json.dumps(text, ensure_ascii=False)}')
-print('Всего фраз:', len(found), '| без перевода:', len(missing), '| лишних:', len([k for k in ky if k not in found]))
+extra = [k for k in ky if k not in found]
+for text in extra:
+    print('[лишняя]', json.dumps(text, ensure_ascii=False))
+print('Всего фраз:', len(found), '| без перевода:', len(missing), '| лишних:', len(extra))

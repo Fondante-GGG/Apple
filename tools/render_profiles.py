@@ -1,7 +1,7 @@
 """Студийные 3D-рендеры профилей из сечений seed.json (Blender, Cycles).
 
 flatpak run org.blender.Blender -b --factory-startup --python-exit-code 1 -P "$PWD/tools/render_profiles.py" -- ПАПКА [--scale 50] [--samples 128] ЗАДАНИЕ...
-Задания: products | decors | hero | hero-tall | slug товара
+Задания: products | decors | decor-slug | hero | hero-tall | slug товара
 """
 import json, math, sys
 from pathlib import Path
@@ -201,6 +201,7 @@ def hero(w, h, name, margin, shift):
 for job in argv:
     if job == 'products': [product(k) for k in PRODUCTS]
     elif job == 'decors': [product('rama-70', d, 'decor-' + d['slug']) for d in SEED['decors']]
+    elif job.startswith('decor-'): product('rama-70', next(d for d in SEED['decors'] if 'decor-' + d['slug'] == job), job)
     elif job == 'hero': hero(2000, 1125, 'hero', 1.6, (-.2, .03))
     elif job == 'hero-tall': hero(1000, 1100, 'hero-tall', 1.25, (0, .02))
     else: product(job)

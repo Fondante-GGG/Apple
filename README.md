@@ -63,5 +63,5 @@
 
 ## Проверки
 
-    cd backend && DJANGO_DEBUG=1 .venv/bin/python manage.py test
+    cd backend && DJANGO_DEBUG=1 REDIS_URL=redis://127.0.0.1:6390/8 .venv/bin/python manage.py test   # при запущенном dev.sh
     cd frontend && npm run typecheck && npm run build

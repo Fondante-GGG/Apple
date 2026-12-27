@@ -1,3 +1,4 @@
+import os
 from unittest import mock
 
 from django.core.cache import cache
@@ -8,7 +9,7 @@ from django.test import TestCase, override_settings
 from .models import Category, Product, Request, SiteSettings, validate_shape
 
 CACHE = {'default': {'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-                     'LOCATION': 'redis://127.0.0.1:6379/5', 'KEY_PREFIX': 'apple-test'}}
+                     'LOCATION': os.environ.get('REDIS_URL', 'redis://127.0.0.1:6379/5'), 'KEY_PREFIX': 'apple-test'}}
 
 
 @override_settings(CACHES=CACHE, FRONTEND_REVALIDATE_URL='')
