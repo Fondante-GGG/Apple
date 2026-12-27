@@ -6,9 +6,9 @@ import { Profile } from './Profile';
 const colors: Record<string, string> = renders.decors;
 
 /** Студийный рендер товара. Для товаров, добавленных в админке, рисуем профиль по сечению. */
-export function Render({ product: p, sizes, label = p.name }: { product: Product; sizes: string; label?: string }) {
+export function Render({ product: p, sizes, label = p.name, eager }: { product: Product; sizes: string; label?: string; eager?: boolean }) {
   return <span className="render">{renders.products.includes(p.slug)
-    ? <Image src={`/renders/${p.slug}.webp`} alt={label} width={900} height={900} sizes={sizes} />
+    ? <Image src={`/renders/${p.slug}.webp`} alt={label} width={900} height={900} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
     : <Profile shape={p.shape} label={label} />}</span>;
 }
 

@@ -123,7 +123,7 @@ footer { background: var(--night); color: #fff; padding-block: 4rem; } .ask + fo
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem 3.5rem; align-items: flex-start; } footer img { width: 170px; height: auto; } footer nav, address { display: grid; gap: .35rem; font-style: normal; color: #d5e4e2; } footer a { padding: .15rem 0; text-decoration: none; } footer a:hover { text-decoration: underline; }
 
 @media (max-width: 1420px) { .tel { display: none; } }
-@media (max-width: 1060px) {
+@media (max-width: 1200px) {
   .burger { display: block; min-height: 44px; } .menu ul { display: none; }
   .menu ul.open { display: block; position: absolute; left: 0; right: 0; top: 100%; padding: 1rem clamp(1.25rem, 4vw, 3.5rem) 2rem; background: #fff; color: var(--ink); box-shadow: 0 24px 40px #042b2a2e; max-height: calc(100dvh - var(--top)); overflow: auto; } .menu li > a, .drop { width: 100%; text-align: left; padding: .8rem 0; font-size: 1.25rem; } .mega:not([hidden]) { position: static; padding: .3rem 0 1rem 1rem; gap: 1.5rem; box-shadow: none; grid-template-columns: 1fr; }
 }
@@ -141,6 +141,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .grid { grid-template-columns: 1fr 1fr; gap: 2rem .9rem; } .card p { display: none; } .card h3 { font-size: 1rem; } .search { width: 100%; } .search input[type=search] { flex: 1; width: 0; } .filters { gap: .2rem 1.4rem; margin-top: 2rem; }
   .lines li { grid-template-columns: 76px 1fr auto; } .lines li label { grid-column: 2; } .remove { grid-column: 3; } .as-list .card { grid-template-columns: 72px 1fr; } .as-list .card-price { grid-column: 2; }
 }
+/* Счётчик на углу кнопки: шапка не расширяется */
+@media (max-width: 640px) { .top .button.small { position: relative; } .top .button.small .count { position: absolute; top: -7px; right: -4px; margin: 0; } }
+@media (max-width: 380px) { .top .wrap { gap: .6rem; } .top img { width: 108px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* Original catalog photos; branding is a separate UI layer. */
