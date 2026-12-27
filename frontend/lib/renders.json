@@ -1,0 +1,36 @@
+{
+ "products": [
+  "rama-60",
+  "stvorka-60",
+  "impost-60",
+  "rama-70",
+  "stvorka-70",
+  "shtulp",
+  "dver-vnutr",
+  "dver-naruzh",
+  "shtapik-8",
+  "shtapik-16",
+  "shtapik-24",
+  "shtapik-32",
+  "truba-kruglaya",
+  "truba-kvadrat",
+  "adapter",
+  "soedinitel",
+  "dobor",
+  "podstavka",
+  "otliv-80",
+  "otliv-120",
+  "otliv-150",
+  "otliv-180",
+  "usilitel"
+ ],
+ "decorProduct": "rama-70",
+ "decors": {
+  "white": "#f4f7f6",
+  "oak": "#b5752f",
+  "walnut": "#7a4a2c",
+  "mahogany": "#6a2a20",
+  "anthracite": "#3d454a",
+  "silver": "#aab1b3"
+ }
+}

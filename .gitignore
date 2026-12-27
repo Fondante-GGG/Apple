@@ -1,0 +1,10 @@
+.env
+.venv/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+db.sqlite3
+media/
+staticfiles/

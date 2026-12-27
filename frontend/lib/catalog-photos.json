@@ -1,0 +1,205 @@
+{
+  "source": "https://smartprof.kz/catalog/",
+  "photos": {
+    "pro-05-pro-dop-adapter": {
+      "name": "Адаптер для трубы (60) PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-adapter-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-adapter.webp"
+    },
+    "pro-05-pro-dop-dobor": {
+      "name": "Добавочный профиль PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-dobor-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-dobor.webp"
+    },
+    "pro-03-pro-impost": {
+      "name": "Импост 4-камерный PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-03-pro-impost-tile.webp",
+      "path": "/images/catalog/pro-03-pro-impost.webp"
+    },
+    "pro-06-pro-otliv-120": {
+      "name": "Отлив 120 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-06-pro-otliv-120-tile.webp",
+      "path": "/images/catalog/pro-06-pro-otliv-120.webp"
+    },
+    "pro-06-pro-otliv-150": {
+      "name": "Отлив 150 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-06-pro-otliv-150-tile.webp",
+      "path": "/images/catalog/pro-06-pro-otliv-150.webp"
+    },
+    "pro-06-pro-otliv-180": {
+      "name": "Отлив 180 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-06-pro-otliv-180-tile.webp",
+      "path": "/images/catalog/pro-06-pro-otliv-180.webp"
+    },
+    "pro-06-pro-otliv-80": {
+      "name": "Отлив 80 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-06-pro-otliv-80-tile.webp",
+      "path": "/images/catalog/pro-06-pro-otliv-80.webp"
+    },
+    "pro-05-pro-dop-podstav": {
+      "name": "Подставочный профиль PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-podstav-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-podstav.webp"
+    },
+    "pro-05-pro-dop-truba1": {
+      "name": "Профиль углового соединения (60) PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-truba1-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-truba1.webp"
+    },
+    "pro-01-pro-rama": {
+      "name": "Рама 4-камерная PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-01-pro-rama-tile.webp",
+      "path": "/images/catalog/pro-01-pro-rama.webp"
+    },
+    "pro-05-pro-dop-soedin": {
+      "name": "Соединительный профиль (нащельник) (60) PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-soedin-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-soedin.webp"
+    },
+    "pro-02-pro-stvorka": {
+      "name": "Створка оконная 4-камерная PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-02-pro-stvorka-tile.webp",
+      "path": "/images/catalog/pro-02-pro-stvorka.webp"
+    },
+    "pro-05-pro-dop-truba2": {
+      "name": "Труба квадратная PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-truba2-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-truba2.webp"
+    },
+    "pro-05-pro-dop-truba3": {
+      "name": "Труба круглая (60) PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-truba3-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-truba3.webp"
+    },
+    "pro-05-pro-dop-usil": {
+      "name": "Усилительный профиль (60) PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-05-pro-dop-usil-tile.webp",
+      "path": "/images/catalog/pro-05-pro-dop-usil.webp"
+    },
+    "pro-04-pro-shtap-5": {
+      "name": "Штапик одинарный 5 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-5-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-5.webp"
+    },
+    "pro-04-pro-shtap-16": {
+      "name": "Штапик стандартный 16 мм на стеклопакет 24 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-16-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-16.webp"
+    },
+    "pro-04-pro-shtap-20": {
+      "name": "Штапик стандартный 20 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-20-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-20.webp"
+    },
+    "pro-04-pro-shtap-24": {
+      "name": "Штапик стандартный 24 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-24-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-24.webp"
+    },
+    "pro-04-pro-shtap-32": {
+      "name": "Штапик стандартный 32 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-32-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-32.webp"
+    },
+    "pro-04-pro-shtap-20-uni": {
+      "name": "Штапик универсальный 20 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-20-uni-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-20-uni.webp"
+    },
+    "pro-04-pro-shtap-24-uni": {
+      "name": "Штапик универсальный 24 мм PRO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/pro-04-pro-shtap-24-uni-tile.webp",
+      "path": "/images/catalog/pro-04-pro-shtap-24-uni.webp"
+    },
+    "thermo-05-thermo-pr-vn-otkr": {
+      "name": "Дверной профиль внутреннего открывания THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-05-thermo-pr-vn-otkr-tile.webp",
+      "path": "/images/catalog/thermo-05-thermo-pr-vn-otkr.webp"
+    },
+    "thermo-04-thermo-pr-nar-otkr": {
+      "name": "Дверной профиль наружного открывания THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-04-thermo-pr-nar-otkr-tile.webp",
+      "path": "/images/catalog/thermo-04-thermo-pr-nar-otkr.webp"
+    },
+    "thermo-03-thermo-impost": {
+      "name": "Импост 5-камерный THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-03-thermo-impost-tile.webp",
+      "path": "/images/catalog/thermo-03-thermo-impost.webp"
+    },
+    "thermo-01-thermo-rama": {
+      "name": "Рама 5-камерная THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-01-thermo-rama-tile.webp",
+      "path": "/images/catalog/thermo-01-thermo-rama.webp"
+    },
+    "thermo-02-thermo-stvorka": {
+      "name": "Створка оконная 5-камерная THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-02-thermo-stvorka-tile.webp",
+      "path": "/images/catalog/thermo-02-thermo-stvorka.webp"
+    },
+    "thermo-07-thermo-shtapik-32": {
+      "name": "Штапик стандартный 16 мм на стеклопакет 32 мм THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-07-thermo-shtapik-32-tile.webp",
+      "path": "/images/catalog/thermo-07-thermo-shtapik-32.webp"
+    },
+    "thermo-07-thermo-shtapik-40": {
+      "name": "Штапик стандартный 8 мм на стеклопакет 40 мм THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-07-thermo-shtapik-40-tile.webp",
+      "path": "/images/catalog/thermo-07-thermo-shtapik-40.webp"
+    },
+    "thermo-06-thermo-shtulp": {
+      "name": "Штульп THERMO",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/thermo-06-thermo-shtulp-tile.webp",
+      "path": "/images/catalog/thermo-06-thermo-shtulp.webp"
+    },
+    "x-03-x-impost": {
+      "name": "Импост 4-камерный X",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/x-03-x-impost-tile.webp",
+      "path": "/images/catalog/x-03-x-impost.webp"
+    },
+    "x-01-x-rama": {
+      "name": "Рама 4-камерная X",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/x-01-x-rama-tile.webp",
+      "path": "/images/catalog/x-01-x-rama.webp"
+    },
+    "x-02-x-stvorka": {
+      "name": "Створка оконная 4-камерная X",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/x-02-x-stvorka-tile.webp",
+      "path": "/images/catalog/x-02-x-stvorka.webp"
+    },
+    "x-04-x-shtap-2": {
+      "name": "Штапик 15,5 мм X",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/x-04-x-shtap-2-tile.webp",
+      "path": "/images/catalog/x-04-x-shtap-2.webp"
+    },
+    "x-04-x-shtap-1": {
+      "name": "Штапик 7,5 мм X",
+      "source": "https://smartprof.kz/wp-content/uploads/2026/11/x-04-x-shtap-1-tile.webp",
+      "path": "/images/catalog/x-04-x-shtap-1.webp"
+    }
+  },
+  "products": {
+    "rama-60": "/images/catalog/pro-01-pro-rama.webp",
+    "stvorka-60": "/images/catalog/pro-02-pro-stvorka.webp",
+    "impost-60": "/images/catalog/pro-03-pro-impost.webp",
+    "rama-70": "/images/catalog/thermo-01-thermo-rama.webp",
+    "stvorka-70": "/images/catalog/thermo-02-thermo-stvorka.webp",
+    "shtulp": "/images/catalog/thermo-06-thermo-shtulp.webp",
+    "dver-vnutr": "/images/catalog/thermo-05-thermo-pr-vn-otkr.webp",
+    "dver-naruzh": "/images/catalog/thermo-04-thermo-pr-nar-otkr.webp",
+    "shtapik-8": "/images/catalog/thermo-07-thermo-shtapik-40.webp",
+    "shtapik-16": "/images/catalog/pro-04-pro-shtap-16.webp",
+    "shtapik-24": "/images/catalog/pro-04-pro-shtap-24.webp",
+    "shtapik-32": "/images/catalog/pro-04-pro-shtap-32.webp",
+    "truba-kruglaya": "/images/catalog/pro-05-pro-dop-truba3.webp",
+    "truba-kvadrat": "/images/catalog/pro-05-pro-dop-truba2.webp",
+    "adapter": "/images/catalog/pro-05-pro-dop-adapter.webp",
+    "soedinitel": "/images/catalog/pro-05-pro-dop-soedin.webp",
+    "dobor": "/images/catalog/pro-05-pro-dop-dobor.webp",
+    "podstavka": "/images/catalog/pro-05-pro-dop-podstav.webp",
+    "otliv-80": "/images/catalog/pro-06-pro-otliv-80.webp",
+    "otliv-120": "/images/catalog/pro-06-pro-otliv-120.webp",
+    "otliv-150": "/images/catalog/pro-06-pro-otliv-150.webp",
+    "otliv-180": "/images/catalog/pro-06-pro-otliv-180.webp",
+    "usilitel": "/images/catalog/pro-05-pro-dop-usil.webp"
+  }
+}
