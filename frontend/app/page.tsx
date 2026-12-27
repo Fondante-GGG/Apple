@@ -2,12 +2,8 @@ import { Ask } from '@/components/blocks';
 import { DecorShow } from '@/components/DecorShow';
 import { Link } from '@/components/i18n';
 import { Render } from '@/components/Render';
+import { systems } from '@/components/SystemBar';
 import { getCatalog } from '@/lib/api';
-
-const systems = [
-  { id: '60', title: 'Система 60 мм', text: 'Для квартир и балконов в Бишкеке, Оше и долинах.' },
-  { id: '70', title: 'Система 70 мм', text: 'Для частных домов, Нарына, Иссык-Куля и высокогорья.' },
-] as const;
 
 export default async function Home() {
   const { t, products, categories, decors } = await getCatalog();
