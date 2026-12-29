@@ -26,6 +26,7 @@ export default async function CatalogPage({ searchParams }: Props) {
   const bySystem = (id: string) => products.filter(p => (!id || !p.system || p.system === id) && (!category || p.category === category) && matches(p)).length;
   const href = (c: string, s = system, v: string = view) => { const u = new URLSearchParams({ ...(c && { category: c }), ...(s && { system: s }), ...(q && { q }), ...(v && { view: v }) }); return '/catalog' + (u.size ? '?' + u : ''); };
   const current = categories.find(c => c.slug === category);
+  const soon = !!current && !products.some(p => p.category === category); // раздел есть, товаров ещё нет
   return (
     <div className="wrap page">
       <div className="catalog-head">
@@ -38,16 +39,16 @@ export default async function CatalogPage({ searchParams }: Props) {
           <button className="button small">{t('Найти')}</button>
         </Form>
       </div>
-      <SystemBar system={system} products={products} t={t} />
-      <div className="toolbar">
+      {!soon && <SystemBar system={system} products={products} t={t} />}
+      {!soon && <div className="toolbar">
         <nav className="system-tabs" aria-label={t('Система профиля')}>
           {[['', t('Любая система')], ['60', t('60 мм')], ['70', t('70 мм')]].map(([s, name]) => <Link key={s} href={href(category, s)} aria-current={s === system ? 'page' : undefined} scroll={false}>{name} <small>{bySystem(s)}</small></Link>)}
         </nav>
         <nav className="views" aria-label={t('Вид каталога')}>
           {views.map(v => <Link key={v.id} href={href(category, system, v.id)} aria-label={t(v.name)} title={t(v.name)} aria-current={v.id === view ? 'true' : undefined} scroll={false}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={v.icon} /></svg></Link>)}
         </nav>
-      </div>
-      <div className="catalog-body">
+      </div>}
+      <div className={`catalog-body${soon ? ' is-soon' : ''}`}>
         <aside className="side">
           <nav aria-label={t('Категории')}>
             {[{ slug: '', name: t('Все комплектующие') }, ...categories].map(c => <Link key={c.slug} href={href(c.slug)} aria-current={c.slug === category ? 'page' : undefined} scroll={false}>{c.name} <small>{c.slug ? pool.filter(p => p.category === c.slug).length : pool.length}</small></Link>)}
@@ -56,6 +57,7 @@ export default async function CatalogPage({ searchParams }: Props) {
         </aside>
         {found.length
           ? <div className={`grid${list ? ' as-list' : view === 'large' ? ' as-large' : ''}`}>{found.map((p, i) => <ProductCard key={p.slug} product={p} eager={i < 4} />)}</div>
+          : soon ? <div className="empty"><h2>{t('Товары скоро появятся')}</h2><p>{t('Мы готовим этот раздел. Напишите нам, и менеджер расскажет о профилях и цене.')}</p><Link className="button" href="/contacts#ask">{t('Задать вопрос')}</Link></div>
           : <div className="empty"><h2>{t('Ничего не нашлось')}</h2><p>{t('Измените запрос или посмотрите весь каталог.')}</p><Link className="button ghost" href="/catalog">{t('Показать всё')}</Link></div>}
       </div>
     </div>
