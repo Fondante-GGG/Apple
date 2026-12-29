@@ -1,0 +1,17 @@
+x-logs: &logs { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+services:
+  db: { logging: *logs, command: postgres -c shared_buffers=64MB -c max_connections=30 }
+  redis: { logging: *logs }
+  backend:
+    logging: *logs
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed && exec gunicorn config.wsgi -b 0.0.0.0:8100 -w 2 --max-requests 1000 --max-requests-jitter 100 --access-logfile -"]
+  frontend: { logging: *logs }
+  caddy:
+    image: caddy:2-alpine
+    environment: { SITE_HOST: "${SITE_HOST:?}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [frontend, backend]
+    logging: *logs
+    restart: unless-stopped
+volumes: { caddy: {} }

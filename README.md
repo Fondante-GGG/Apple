@@ -15,13 +15,18 @@
 
 В этом режиме данные лежат в `backend/db.sqlite3`.
 
-## Запуск на сервере
+## Сервер
 
-    cp .env.example .env      # заполните секреты и адрес сайта
-    docker compose up -d --build
-    docker compose exec backend python manage.py createsuperuser
+Сайт: https://2.31.167.2, админка: https://2.31.167.2/admin/. Выложить изменения:
 
-Порты открыты только на 127.0.0.1. Поставьте перед ними nginx или Caddy с HTTPS: сайт на 3100, а `/admin/`, `/static/` и `/media/` на 8100. Прокси должен передавать `X-Forwarded-For` и `X-Forwarded-Proto`: по первому считается лимит заявок. С HTTPS укажите `DJANGO_HTTPS=1` и `DJANGO_CSRF_TRUSTED_ORIGINS=https://ваш-домен`.
+    tools/deploy.sh root@2.31.167.2
+
+Скрипт собирает сайт на этом компьютере (на сервере всего 1 ГБ памяти), отправляет его в `/opt/apple-profiles` и перезапускает. База, загруженные фото и `.env` на сервере сохраняются. `seed` добавляет только новые записи, существующие правьте в админке.
+
+- Снаружи открыты 80 и 443: Caddy (`deploy/Caddyfile`) сам получает и продлевает сертификат.
+- Фотографии SMARTPROF не отправляются. Без фото товар показывается 3D-рендером; фото, загруженное в админке, важнее.
+- Домен: направьте A-запись на сервер, в `/opt/apple-profiles/.env` замените адрес в `SITE_HOST`, `SITE_URL`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` и запустите выкладку ещё раз.
+- Копия базы: `ssh root@2.31.167.2 'cd /opt/apple-profiles && docker compose exec -T db pg_dump -U apple apple' > backup.sql`
 
 ## Что где менять
 

@@ -183,6 +183,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .stage.stage-photo { aspect-ratio: 5 / 8; background: #f1f4f3; }
 .stage.stage-photo::after { display: none; }
 .stage-photo .product-photo { height: 100%; }
+.product-photo.is-render, .stage.stage-photo:has(.is-render) { aspect-ratio: 1; }
+.product-photo.is-render { background: radial-gradient(circle at 50% 42%, #12b3a8, var(--teal) 45%, #007e78); } .product-photo.is-render .render { height: 100%; aspect-ratio: auto; padding: 7%; background: none; }
 .photo-tabs { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-bottom: 1rem; }
 .photo-tabs button { padding: .6rem 0; border: 0; border-bottom: 1px solid transparent; font: inherit; background: none; color: var(--soft); cursor: pointer; }
 .photo-tabs button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }

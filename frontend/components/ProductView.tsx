@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { DecorPicker } from './DecorPicker';
 import { Profile } from './Profile';
 import { Drawing } from './Drawing';
-import { ProductPhoto, hasCatalogPhoto } from './ProductPhoto';
+import { ProductPhoto, hasCatalogPhoto, hasRender } from './ProductPhoto';
 import { addLine, clampQty } from '@/lib/cart';
 import { som } from '@/lib/market';
 import type { Decor, Product } from '@/lib/types';
@@ -15,7 +15,7 @@ export function ProductView({ product: p, decors, category }: { product: Product
   const [slug, setSlug] = useState(decors[0]?.slug);
   const [qty, setQty] = useState('10');
   const [added, setAdded] = useState(false);
-  const photograph = !!p.image || hasCatalogPhoto(p);
+  const photograph = !!p.image || hasCatalogPhoto(p) || hasRender(p);
   const [view, setView] = useState<'photo' | 'model' | 'drawing'>(photograph ? 'photo' : 'model');
   const xs = p.shape.outer.map(q => q[0]), ys = p.shape.outer.map(q => q[1]);
   const size = (a: number[]) => Math.round(Math.max(...a) - Math.min(...a));
@@ -31,7 +31,7 @@ export function ProductView({ product: p, decors, category }: { product: Product
     <div className="product">
       <div>
         <div className="photo-tabs" role="group" aria-label={t('Вид товара')}>
-          {([...(photograph ? [['photo', t('Фото')]] : []), ['model', t('Подбор декора')], ['drawing', t('Чертёж')]] as const).map(([v, name]) =>
+          {([...(photograph ? [['photo', t(hasRender(p) ? 'Вид товара' : 'Фото')]] : []), ['model', t('Подбор декора')], ['drawing', t('Чертёж')]] as const).map(([v, name]) =>
             <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v as typeof view)}>{name}</button>)}
         </div>
         <div className={`stage${view === 'photo' ? ' stage-photo' : view === 'drawing' ? ' stage-drawing' : ''}`}>
