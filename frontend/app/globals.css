@@ -177,6 +177,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .product-photo img.product-photo-source { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 0; aspect-ratio: auto; }
 .product-photo .product-photo-brand { position: absolute; z-index: 1; top: 3%; right: 5%; width: 55%; padding: 3%; border-radius: 8px; background: #fff; pointer-events: none; }
 .product-photo .product-photo-brand img { position: static; display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: 0; transform: none; box-shadow: none; }
+/* Строение профиля: чертёж вместо фото при наведении или фокусе на карточке; в списке миниатюра слишком мала */
+.product-photo img.product-photo-drawing { width: 100%; height: 100%; object-fit: contain; border-radius: 0; aspect-ratio: auto; background: #fff; opacity: 0; transition: opacity .3s ease-out; }
+span.product-photo-drawing { position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .3s ease-out; } .product-photo-drawing svg { width: 100%; height: 100%; }
+.product-photo.has-drawing::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
+@media (hover: hover) { .card:hover .product-photo-drawing, .card:hover .has-drawing::after { opacity: 1; } }
+.card:focus-visible .product-photo-drawing, .card:focus-visible .has-drawing::after { opacity: 1; }
+.as-list .product-photo-drawing, .as-list .has-drawing::after { display: none; }
 .product-photo.product-photo-tile { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
 .product-photo.product-photo-tile .product-photo-source { object-position: 50% 75%; }
 .product-photo.product-photo-thumb { width: 96px; max-width: 100%; aspect-ratio: 1; }

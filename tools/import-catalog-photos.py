@@ -16,6 +16,8 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'https://smartprof.kz/catalog/'
 DEST = ROOT / 'frontend/public/images/catalog'
+# Cross-section drawings the source site shows when a card is hovered.
+DRAWINGS = ROOT / 'frontend/public/images/catalog-drawings'
 
 # Explicit correspondence; similar-looking profiles are not interchangeable.
 MATCHES = {
@@ -31,6 +33,18 @@ MATCHES = {
     'otliv-80': 'pro-06-pro-otliv-80', 'otliv-120': 'pro-06-pro-otliv-120',
     'otliv-150': 'pro-06-pro-otliv-150', 'otliv-180': 'pro-06-pro-otliv-180',
     'usilitel': 'pro-05-pro-dop-usil',
+    'impost-70': 'thermo-03-thermo-impost',
+    'rama-60-x': 'x-01-x-rama',
+    'stvorka-60-x': 'x-02-x-stvorka',
+    'impost-60-x': 'x-03-x-impost',
+    'shtapik-5': 'pro-04-pro-shtap-5',
+    'shtapik-20': 'pro-04-pro-shtap-20',
+    'shtapik-20-uni': 'pro-04-pro-shtap-20-uni',
+    'shtapik-24-uni': 'pro-04-pro-shtap-24-uni',
+    'shtapik-70-16': 'thermo-07-thermo-shtapik-32',
+    'shtapik-x-7': 'x-04-x-shtap-1',
+    'shtapik-x-15': 'x-04-x-shtap-2',
+    'soedinitel-ugol': 'pro-05-pro-dop-truba1',
 }
 
 def fetch(url):
@@ -46,28 +60,38 @@ class CatalogParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.photos = {}
+        self.drawings = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag != 'img' or 'wp-post-image' not in a.get('class', '').split():
+        if tag != 'img':
             return
-        source = re.sub(r'-\d+x\d+(?=\.webp$)', '', a['src'])
+        source = re.sub(r'-\d+x\d+(?=\.webp$)', '', a.get('src') or '')
+        if source.startswith('https://smartprof.kz/wp-content/uploads/') and source.endswith('-drawing.webp'):
+            self.drawings[source.rsplit('/', 1)[1].removesuffix('-drawing.webp')] = source
+            return
+        if 'wp-post-image' not in a.get('class', '').split():
+            return
         if not source.startswith('https://smartprof.kz/wp-content/uploads/') or not source.endswith('-tile.webp'):
             raise ValueError(f'Unexpected photo URL: {source}')
         key = source.rsplit('/', 1)[1].removesuffix('-tile.webp')
         self.photos[key] = {'name': a['alt'], 'source': source,
                             'path': f'/images/catalog/{key}.webp'}
 
+def save(source, target):
+    if target.exists():
+        return
+    data = fetch(source)
+    if data[:4] != b'RIFF' or data[8:12] != b'WEBP':
+        raise ValueError(f'Not a WebP: {source}')
+    temporary = target.with_suffix('.part')
+    temporary.write_bytes(data)
+    temporary.replace(target)
+
 def download(item):
     key, photo = item
-    target = DEST / f'{key}.webp'
-    if not target.exists():
-        data = fetch(photo['source'])
-        if data[:4] != b'RIFF' or data[8:12] != b'WEBP':
-            raise ValueError(f'Not a WebP: {photo["source"]}')
-        temporary = target.with_suffix('.part')
-        temporary.write_bytes(data)
-        temporary.replace(target)
+    save(photo['source'], DEST / f'{key}.webp')
+    save(photo['drawingSource'], DRAWINGS / f'{key}.webp')
     return key
 
 def main():
@@ -75,7 +99,13 @@ def main():
     parser.feed(Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else fetch(SOURCE).decode())
     if not parser.photos or set(MATCHES.values()) - parser.photos.keys():
         raise ValueError('Catalog is incomplete; existing manifest was not changed')
+    if parser.photos.keys() != parser.drawings.keys():
+        raise ValueError(f'Photos and drawings differ: {parser.photos.keys() ^ parser.drawings.keys()}')
+    for key, photo in parser.photos.items():
+        photo['drawing'] = f'/images/catalog-drawings/{key}.webp'
+        photo['drawingSource'] = parser.drawings[key]
     DEST.mkdir(parents=True, exist_ok=True)
+    DRAWINGS.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for key in pool.map(download, parser.photos.items()):
             print(key, flush=True)
