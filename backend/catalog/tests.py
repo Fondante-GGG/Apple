@@ -31,9 +31,9 @@ class ApiTests(TestCase):
 
     def test_catalog_is_served_from_redis(self):
         first = self.client.get('/api/catalog/').json()
-        self.assertEqual(len(first['products']), 23)
+        self.assertEqual(len(first['products']), 35)
         self.assertEqual([len(first[k]) for k in ('services', 'articles', 'faq', 'dealers')], [4, 4, 6, 0])
-        self.assertEqual(sum(p['system'] == '70' for p in first['products']), 2)
+        self.assertEqual(sum(p['system'] == '70' for p in first['products']), 4)
         with self.assertNumQueries(0):
             self.assertEqual(self.client.get('/api/catalog/').json(), first)
 
@@ -54,7 +54,7 @@ class ApiTests(TestCase):
         Category.objects.filter(slug='okna').update(name='Окна')
         call_command('seed', stdout=mock.Mock())
         self.assertEqual(Category.objects.get(slug='okna').name, 'Окна')
-        self.assertEqual(Product.objects.count(), 23)
+        self.assertEqual(Product.objects.count(), 35)
 
     def test_request_saved_with_items(self):
         r = self.post(items=[{'product': 'rama-60', 'decor': 'oak', 'quantity': 12},
